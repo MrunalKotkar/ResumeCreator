@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ─── Header ─── -->
+    <header class="header">
+      <span class="logo">Resume Creator</span>
+      <button class="btn-icon" id="settings-btn" title="Settings" onclick="openSettings()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- ─── Main two-panel layout ─── -->
+    <main class="main">
+
+      <!-- Left panel: inputs -->
+      <aside class="panel panel-input">
+
+        <div class="field-group">
+          <label class="field-label" for="job-description">Job Description</label>
+          <textarea
+            id="job-description"
+            class="textarea-jd"
+            placeholder="Paste the full job description here — include the requirements, responsibilities, and any skills listed..."
+          ></textarea>
+        </div>
+
+        <div class="template-section">
+          <button class="btn-link" id="toggle-template-btn" onclick="toggleTemplate()">
+            + Override LaTeX Template
+          </button>
+          <div id="template-area" style="display:none">
+            <p class="hint">
+              Leave blank to use the template stored on the server.
+              Paste your own .tex source here to override it for this generation only,
+              or use Save to replace the server copy.
+            </p>
+            <div class="template-actions">
+              <button class="btn-sm" onclick="loadTemplate()">Load from Server</button>
+              <button class="btn-sm" onclick="saveTemplate()">Save to Server</button>
+            </div>
+            <textarea
+              id="latex-template"
+              class="textarea-latex"
+              placeholder="\documentclass[letterpaper,11pt]{article}&#10;..."
+            ></textarea>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-generate" id="generate-btn" onclick="generateResume()">
+          Generate Resume
+        </button>
+
+        <div id="status" class="status" style="display:none"></div>
+
+      </aside>
+
+      <!-- Right panel: PDF output -->
+      <section class="panel panel-output">
+        <div class="output-header">
+          <span class="field-label">Generated Resume</span>
+          <div class="output-actions" id="output-actions" style="display:none">
+            <button class="btn-secondary" onclick="viewLatex()">View LaTeX</button>
+            <button class="btn-primary" onclick="downloadPdf()">Download PDF</button>
+          </div>
+        </div>
+        <div class="preview-container" id="preview-container">
+          <div class="preview-placeholder">
+            <svg class="placeholder-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            <p>Paste a job description and click <strong>Generate Resume</strong>.</p>
+            <p class="hint">The agent will tailor your resume, then compile it to PDF.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ─── Settings modal ─── -->
+  <div class="modal-overlay" id="settings-modal" style="display:none" onclick="handleOverlayClick(event,'settings-modal')">
+    <div class="modal">
+      <h3>Settings</h3>
+      <p id="settings-desc" class="hint" style="margin-bottom:16px"></p>
+      <label class="field-label" for="backend-url">Backend API URL</label>
+      <input
+        type="url"
+        id="backend-url"
+        class="text-input"
+        placeholder="https://resume-creator-api.onrender.com"
+        onkeydown="if(event.key==='Enter') saveSettings()"
+      />
+      <p class="hint" style="margin-top:6px">
+        Deploy the <code>backend/</code> folder to
+        <a href="https://render.com" target="_blank" rel="noopener">Render</a>
+        and paste the service URL here.
+      </p>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeSettings()">Cancel</button>
+        <button class="btn-primary" onclick="saveSettings()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── LaTeX source modal ─── -->
+  <div class="modal-overlay" id="latex-modal" style="display:none" onclick="handleOverlayClick(event,'latex-modal')">
+    <div class="modal modal-large">
+      <div class="modal-header">
+        <h3>Optimized LaTeX Source</h3>
+        <button class="btn-icon" onclick="closeLatexModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <pre id="latex-content" class="latex-display"></pre>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="copy-btn" onclick="copyLatex()">Copy to Clipboard</button>
+        <button class="btn-primary" onclick="closeLatexModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

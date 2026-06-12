@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: resume-creator-api
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: bash -c "cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false          # Set manually in the Render dashboard
+      - key: CORS_ORIGIN
+        sync: false          # Set to your Vercel URL after deploying the frontend
+      - key: CLAUDE_MODEL
+        value: claude-sonnet-4-6
+      - key: TEMPLATE_PATH
+        value: ../resume_template.tex

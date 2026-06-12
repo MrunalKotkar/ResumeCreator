@@ -1,0 +1,261 @@
+%====================================================================================
+% MASTER RESUME TEMPLATE
+% Replace all placeholder content with your own information.
+% The AI agent reads this file and returns a tailored version for each job description.
+%
+% AGENT INSTRUCTIONS (do not remove this comment block):
+%   - Comment out irrelevant projects by placing % before each line of that project's
+%     \resumeProjectHeading block and its \resumeItemListStart...\resumeItemListEnd.
+%     Do NOT comment out the outer \resumeSubHeadingListStart / \resumeSubHeadingListEnd.
+%   - Comment out entire \section{} blocks (Publications, Achievements) when they are
+%     not relevant to the target role, by adding % to every line in the block.
+%   - Rewrite bullets as: Action Verb + Context + Quantifiable Result.
+%   - Ensure the final output fits on ONE PAGE.
+%====================================================================================
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\input{glyphtounicode}
+
+\usepackage[default]{sourcesanspro}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+% ── Custom commands ──────────────────────────────────────────────────────────
+
+\newcommand{\resumeItem}[1]{
+  \item\small{{#1 \vspace{-2pt}}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    \small#1 & #2 \\
+  \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%====================================================================================
+\begin{document}
+
+% ── CONTACT ──────────────────────────────────────────────────────────────────
+
+\begin{center}
+  {\Huge \scshape Alex Chen} \\ \vspace{2pt}
+  \small
+  San Jose, CA \;$|$\;
+  \href{mailto:alex.chen@example.com}{\underline{alex.chen@example.com}} \;$|$\;
+  \href{tel:+14085550123}{\underline{(408) 555-0123}} \;$|$\;
+  \href{https://linkedin.com/in/alexchen}{\underline{linkedin.com/in/alexchen}} \;$|$\;
+  \href{https://github.com/alexchen}{\underline{github.com/alexchen}} \;$|$\;
+  \href{https://alexchen.dev}{\underline{alexchen.dev}}
+\end{center}
+
+% ── SUMMARY ──────────────────────────────────────────────────────────────────
+
+\section{Summary}
+Software engineer with 3 years of experience building distributed backend systems, data pipelines, and ML serving infrastructure at production scale. Track record of reducing latency, automating deployments, and shipping reliable APIs across cloud-native environments.
+
+% ── TECHNICAL SKILLS ─────────────────────────────────────────────────────────
+
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Languages}{: Python, Go, Java, TypeScript, SQL, C++} \\
+    \textbf{Frameworks \& Libraries}{: FastAPI, React, Spring Boot, PyTorch, TensorFlow, Scikit-learn} \\
+    \textbf{Infrastructure \& Tools}{: AWS (EC2, S3, ECS, Lambda, RDS), GCP, Docker, Kubernetes, PostgreSQL, Redis, Apache Kafka, Apache Spark, Prometheus, Grafana} \\
+    \textbf{Practices}{: Microservices, REST APIs, gRPC, CI/CD, System Design, Agile, TDD}
+  }}
+\end{itemize}
+
+% ── EXPERIENCE ───────────────────────────────────────────────────────────────
+
+\section{Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Software Engineer}{Jan 2023 -- Present}
+    {Startup Inc.}{San Jose, CA}
+    \resumeItemListStart
+      \resumeItem{Built distributed microservices handling 50K RPM using Python, FastAPI, and Redis, reducing p99 API latency by 40\% through connection pooling and optimized query plans.}
+      \resumeItem{Migrated CI/CD pipeline from Jenkins to GitHub Actions, cutting average build time from 20 to 8 minutes and reducing deployment failures by 60\%.}
+      \resumeItem{Designed and shipped 4 customer-facing API features each reaching production within 2-week sprints, with unit and integration test coverage above 90\%.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Software Engineering Intern}{Jun 2022 -- Aug 2022}
+    {BigTech Corp}{Mountain View, CA}
+    \resumeItemListStart
+      \resumeItem{Built a real-time data ingestion pipeline processing 1M events/day with Apache Kafka and Spark Structured Streaming, replacing a nightly batch job with sub-minute latency.}
+      \resumeItem{Optimized 12 slow PostgreSQL queries using index tuning and query rewriting, dropping the reporting service p99 latency from 800ms to 120ms.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Graduate Research Assistant}{Aug 2021 -- Dec 2022}
+    {SJSU AI Research Lab}{San Jose, CA}
+    \resumeItemListStart
+      \resumeItem{Implemented and benchmarked 5 graph neural network architectures for semi-supervised node classification, reaching 87.3\% accuracy on Cora, a 4.2-point gain over the baseline.}
+      \resumeItem{Published results at IEEE ICDM 2022 and open-sourced the benchmark codebase, which gathered 140 GitHub stars within 6 months.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+% ── PROJECTS ─────────────────────────────────────────────────────────────────
+
+\section{Projects}
+\resumeSubHeadingListStart
+
+  % PROJECT: FastKV (distributed systems)
+  \resumeProjectHeading
+    {\textbf{FastKV} $|$ \emph{Python, Raft, gRPC, Docker} $|$ \href{https://github.com/alexchen/fastkv}{\underline{github.com/alexchen/fastkv}}}{2023}
+    \resumeItemListStart
+      \resumeItem{Implemented the Raft consensus protocol from scratch for fault-tolerant leader election across a 5-node cluster, passing all 100 linearizability tests.}
+      \resumeItem{Sustained 150K ops/sec read throughput at P99 latency under 5ms on commodity hardware, validated with a 72-hour soak test.}
+      \resumeItem{Added automatic shard rebalancing so topology changes complete in under 30 seconds without service interruption.}
+    \resumeItemListEnd
+
+  % PROJECT: MLServe (ML platform / infrastructure)
+  \resumeProjectHeading
+    {\textbf{MLServe} $|$ \emph{Python, PyTorch, Docker, Kubernetes, Prometheus} $|$ \href{https://github.com/alexchen/mlserve}{\underline{github.com/alexchen/mlserve}}}{2023}
+    \resumeItemListStart
+      \resumeItem{Built a model-serving platform that cut deployment time from 2 hours to 15 minutes via a declarative YAML config and automated container builds.}
+      \resumeItem{Implemented adaptive request batching for transformer and CNN models, reaching 500 req/s with GPU utilization above 85\%.}
+      \resumeItem{Wired Prometheus metrics and Grafana dashboards exposing latency histograms, error rates, and per-model GPU memory.}
+    \resumeItemListEnd
+
+  % PROJECT: ShopLens (full-stack / data)
+  \resumeProjectHeading
+    {\textbf{ShopLens} $|$ \emph{React, FastAPI, PostgreSQL, D3.js, AWS ECS} $|$ \href{https://github.com/alexchen/shoplens}{\underline{github.com/alexchen/shoplens}}}{2022}
+    \resumeItemListStart
+      \resumeItem{Visualized \$2M/month in transaction data across 50K products with sub-second query time using materialized views and partial indexes in PostgreSQL.}
+      \resumeItem{Built an A/B testing framework running 8 concurrent experiments, attributing a 12\% lift in checkout conversion over 6 weeks.}
+    \resumeItemListEnd
+
+  % PROJECT: NetGuard (security / ML)
+  \resumeProjectHeading
+    {\textbf{NetGuard} $|$ \emph{Python, Scikit-learn, Scapy} $|$ \href{https://github.com/alexchen/netguard}{\underline{github.com/alexchen/netguard}}}{2022}
+    \resumeItemListStart
+      \resumeItem{Trained an isolation forest model on 500K labeled network flows, detecting 94\% of anomalies while reducing the false-positive rate from 23\% to 6\%.}
+      \resumeItem{Processes 10K packets/sec in real time using a multi-threaded capture pipeline with a lock-free ring buffer.}
+    \resumeItemListEnd
+
+  % PROJECT: CloudCost (DevOps / cost optimization)
+  \resumeProjectHeading
+    {\textbf{CloudCost} $|$ \emph{Go, AWS SDK} $|$ \href{https://github.com/alexchen/cloudcost}{\underline{github.com/alexchen/cloudcost}}}{2022}
+    \resumeItemListStart
+      \resumeItem{Identified \$15K/month in wasted AWS spend across 200+ resources by analyzing usage patterns and right-sizing EC2, RDS, and EBS.}
+      \resumeItem{CLI tool adopted by 3 companies, 200+ GitHub stars; supports snapshot cleanup and idle resource detection workflows.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+% ── EDUCATION ────────────────────────────────────────────────────────────────
+
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {San Jose State University}{San Jose, CA}
+    {Master of Science in Computer Science, GPA: 3.9/4.0}{Aug 2021 -- May 2023}
+  \resumeSubheading
+    {University of California, Davis}{Davis, CA}
+    {Bachelor of Science in Computer Science}{Sep 2017 -- Jun 2021}
+\resumeSubHeadingListEnd
+
+% ── PUBLICATIONS ─────────────────────────────────────────────────────────────
+% Comment out this entire section (from \section to \resumeSubHeadingListEnd)
+% when publications are not relevant to the target role.
+
+\section{Publications}
+\resumeSubHeadingListStart
+
+  \resumeProjectHeading
+    {\textbf{Graph Attention Networks for Semi-Supervised Citation Classification}}{IEEE ICDM 2022}
+    \resumeItemListStart
+      \resumeItem{\href{https://doi.org/10.1109/icdm.2022.example}{\underline{doi.org/10.1109/icdm.2022.example}} \;$|$\; First author. Benchmarked 5 GNN architectures on 3 citation datasets; open-sourced code with 140 GitHub stars.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Efficient Model Serving with Adaptive Batching}}{MLSys Workshop 2023}
+    \resumeItemListStart
+      \resumeItem{\href{https://arxiv.org/abs/example.2023.01234}{\underline{arxiv.org/abs/example.2023.01234}} \;$|$\; Co-author. Demonstrated 3x throughput improvement over static batch sizes on 4 production workloads.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+% ── ACHIEVEMENTS ─────────────────────────────────────────────────────────────
+% Comment out this entire section when not relevant to the target role.
+
+\section{Achievements}
+\resumeSubHeadingListStart
+
+  \resumeProjectHeading
+    {\textbf{1st Place, CalHacks 10.0} $|$ 500+ competing teams}{2023}
+    \resumeItemListStart
+      \resumeItem{Built an AI-powered code review tool that flags security vulnerabilities using static analysis and GPT-4; 300+ GitHub stars.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{SJSU Computer Science Excellence Scholarship}}{2021 -- 2023}
+    \resumeItemListStart
+      \resumeItem{\$10,000 merit award for academic achievement and research output, given to the top 5\% of the CS graduate cohort.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Open Source Contributions, Apache Kafka}}{2022}
+    \resumeItemListStart
+      \resumeItem{Merged 3 PRs fixing consumer-group rebalancing edge cases; changes shipped in Kafka 3.4.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%====================================================================================
+\end{document}
