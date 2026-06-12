@@ -1,5 +1,5 @@
 import os
-import anthropic
+import google.generativeai as genai
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -23,20 +23,20 @@ STEP 1 — SILENT ANALYSIS (do not output this):
 STEP 2 — EDITING RULES (apply all of them):
 
 CONTENT SELECTION
-- Comment out irrelevant projects by placing % at the start of every line in that project's \\resumeProjectHeading block and its \\resumeItemListStart...\\resumeItemListEnd block. Do NOT comment out the outer \\resumeSubHeadingListStart / \\resumeSubHeadingListEnd wrappers.
-- Comment out the entire \\section{Publications} block (including \\section{}, \\resumeSubHeadingListStart, all entries, and \\resumeSubHeadingListEnd) when publications add no value for this role.
-- Comment out the entire \\section{Achievements} block the same way when it is not relevant.
+- Comment out irrelevant projects by placing % at the start of every line in that project's block and its bullet list. Do NOT comment out the outer list wrappers.
+- Comment out the entire Publications section (including the section header, all entries, and closing tags) when publications add no value for this role.
+- Comment out the entire Achievements section the same way when it is not relevant.
 - Keep at least 2 projects. Never comment out every project.
 
 ROLE ALIGNMENT
-- Rewrite the \\section{Summary} content to mirror the seniority and focus of the job description. Stay factual — do not invent experience not present in the original resume.
-- Where accurate, adjust job title text inside \\resumeSubheading to reflect the target role's focus (e.g., "Software Engineer" to "Backend Software Engineer" for a clearly backend role). Never change company names, dates, or fabricate titles.
+- Rewrite the Summary/Professional Summary section to mirror the seniority and focus of the job description. Stay factual — do not invent experience not present in the original resume.
+- Where accurate, adjust job title text to reflect the target role's focus. Never change company names, dates, or fabricate titles.
 
 KEYWORD WEAVING
 - Add ATS keywords from the job description into relevant experience bullets and the skills section. Only add skills you can honestly attribute to the described work.
 
 IMPACT BULLETS
-- Rewrite every \\resumeItem as: strong Action Verb + specific Context + Quantifiable Result.
+- Rewrite every bullet as: strong Action Verb + specific Context + Quantifiable Result.
 - Preserve all original numbers and metrics. Do not invent new ones.
 - Maximum 3 bullets per experience entry, 2-3 per project entry.
 
@@ -63,33 +63,36 @@ Return ONLY the modified LaTeX source. No explanation, no commentary, no markdow
 
 
 async def optimize_resume(job_description: str, latex_source: str) -> str:
-    api_key = os.getenv("ANTHROPIC_API_KEY")
+    api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
         raise ValueError(
-            "ANTHROPIC_API_KEY is not set. Add it to your .env file or Render environment."
+            "GEMINI_API_KEY is not set. Add it to your .env file or Render environment."
         )
 
-    model = os.getenv("CLAUDE_MODEL", "claude-sonnet-4-6")
-    client = anthropic.AsyncAnthropic(api_key=api_key)
+    model_name = os.getenv("GEMINI_MODEL", "gemini-1.5-flash")
 
-    message = await client.messages.create(
-        model=model,
-        max_tokens=8096,
-        system=SYSTEM_PROMPT,
-        messages=[
-            {
-                "role": "user",
-                "content": (
-                    f"Job Description:\n{job_description}\n\n"
-                    f"---\n\n"
-                    f"LaTeX Resume Source:\n{latex_source}\n\n"
-                    f"Return the optimized LaTeX source."
-                ),
-            }
-        ],
+    genai.configure(api_key=api_key)
+    model = genai.GenerativeModel(
+        model_name=model_name,
+        system_instruction=SYSTEM_PROMPT,
     )
 
-    text = message.content[0].text.strip()
+    prompt = (
+        f"Job Description:\n{job_description}\n\n"
+        f"---\n\n"
+        f"LaTeX Resume Source:\n{latex_source}\n\n"
+        f"Return the optimized LaTeX source."
+    )
+
+    response = await model.generate_content_async(
+        prompt,
+        generation_config=genai.GenerationConfig(
+            max_output_tokens=8192,
+            temperature=0.3,
+        ),
+    )
+
+    text = response.text.strip()
 
     # Strip accidental markdown fences the model might add despite instructions
     if text.startswith("```"):
