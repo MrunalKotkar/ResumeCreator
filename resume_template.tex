@@ -1,261 +1,523 @@
-%====================================================================================
-% MASTER RESUME TEMPLATE
-% Replace all placeholder content with your own information.
-% The AI agent reads this file and returns a tailored version for each job description.
-%
-% AGENT INSTRUCTIONS (do not remove this comment block):
-%   - Comment out irrelevant projects by placing % before each line of that project's
-%     \resumeProjectHeading block and its \resumeItemListStart...\resumeItemListEnd.
-%     Do NOT comment out the outer \resumeSubHeadingListStart / \resumeSubHeadingListEnd.
-%   - Comment out entire \section{} blocks (Publications, Achievements) when they are
-%     not relevant to the target role, by adding % to every line in the block.
-%   - Rewrite bullets as: Action Verb + Context + Quantifiable Result.
-%   - Ensure the final output fits on ONE PAGE.
-%====================================================================================
+\documentclass[10pt, letterpaper]{article}
 
-\documentclass[letterpaper,11pt]{article}
+% Packages:
+\usepackage[
+    ignoreheadfoot, % set margins without considering header and footer
+    top=0.7 cm, % seperation between body and page edge from the top
+    bottom=0.7 cm, % seperation between body and page edge from the bottom
+    left=0.7 cm, % seperation between body and page edge from the left
+    right=0.7 cm, % seperation between body and page edge from the right
+    footskip=0.08 cm, % seperation between body and footer
+    % showframe % for debugging 
+]{geometry} % for adjusting page geometry
+\usepackage{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 0, 0} % define primary color
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[
+    pdftitle={John Doe's CV},
+    pdfauthor={John Doe},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref} % for links, metadata and bookmarks
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue
+}
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
 
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
-\usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
-\usepackage[english]{babel}
-\usepackage{tabularx}
-\usepackage{amsmath}
-\input{glyphtounicode}
+% Ensure that generate pdf is machine readable/ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
 
-\usepackage[default]{sourcesanspro}
+\usepackage{charter}
 
-\pagestyle{fancy}
-\fancyhf{}
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
-
-\urlstyle{same}
-\raggedbottom
+% Some settings:
 \raggedright
-\setlength{\tabcolsep}{0in}
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0.15cm} % set column seperation
+\pagenumbering{gobble} % no page numbering
 
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+% \titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
 
-\pdfgentounicode=1
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
 
-% ── Custom commands ──────────────────────────────────────────────────────────
+% truly disable numbering
+\setcounter{secnumdepth}{-1}
 
-\newcommand{\resumeItem}[1]{
-  \item\small{{#1 \vspace{-2pt}}}
+% helper: grey full-width bar
+\newcommand{\sectionbg}[1]{%
+  \colorbox{gray!30}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\large\bfseries #1}%
+  }%
 }
 
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
-}
+% apply it to \section
+\titleformat{\section}[block]
+  {} % format already in \sectionbg
+  {} % label (none)
+  {0pt}
+  {\sectionbg}
 
-\newcommand{\resumeProjectHeading}[2]{
-  \item
-  \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-    \small#1 & #2 \\
-  \end{tabular*}\vspace{-7pt}
-}
+\titlespacing*{\section}{0pt}{6pt}{4pt}
 
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$} % custom bullet points
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.08 cm,
+        parsep=0.08 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0 cm + 8pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights
 
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.08 cm,
+        parsep=0.08 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=8pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights for bullet entries
 
-%====================================================================================
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0 cm + 0.00001 cm
+    }{
+        0 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{threecolentry}[3][]{
+    \onecolentry
+    \def\thirdColumn{#3}
+    \setcolumnwidth{, \fill, 4.5 cm}
+    \begin{paracol}{3}
+    {\raggedright #2} \switchcolumn
+}{
+    \switchcolumn \raggedleft \thirdColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for three column entries
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{0.7}
+}{
+    \par\kern\topsep
+} % new environment for the header
+
+\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
+  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray}\textit{Last updated in September 2024}\hspace{\widthof{Last updated in September 2024}}
+    }}}%
+  }%
+}%
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+% new command for external links:
+
+
 \begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{$|$}
 
-% ── CONTACT ──────────────────────────────────────────────────────────────────
+    \begin{header}
+        \fontsize{25 pt}{25 pt}\selectfont \textbf{Mrunal Kotkar}
 
-\begin{center}
-  {\Huge \scshape Alex Chen} \\ \vspace{2pt}
-  \small
-  San Jose, CA \;$|$\;
-  \href{mailto:alex.chen@example.com}{\underline{alex.chen@example.com}} \;$|$\;
-  \href{tel:+14085550123}{\underline{(408) 555-0123}} \;$|$\;
-  \href{https://linkedin.com/in/alexchen}{\underline{linkedin.com/in/alexchen}} \;$|$\;
-  \href{https://github.com/alexchen}{\underline{github.com/alexchen}} \;$|$\;
-  \href{https://alexchen.dev}{\underline{alexchen.dev}}
-\end{center}
+        \normalsize
+        \kern 5.0 pt%
+        \raisebox{-0.001\height}\faMapMarker\
+        \mbox{\hrefWithoutArrow{Location: San Jose, CA}{San Jose, CA}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \raisebox{-0.001\height}\faMapMarker\
+        \mbox{\hrefWithoutArrow{Phone: +1 (747)308 8516}{+1 (747)308 8516}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \raisebox{-0.001\height}\faEnvelope\ \mbox{\hrefWithoutArrow{mailto:mrunalsuhas.kotkar@sjsu.edu}{kotkarmrunal@gmail.com}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \raisebox{-0.001\height}\faLinkedin\
+        \mbox{\hrefWithoutArrow{https://www.linkedin.com/in/mrunal-kotkar-7783a5195/}{mrunal-kotkar}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \raisebox{-0.001\height}\faEdge\
+        \mbox{\hrefWithoutArrow{https://msk-portfolio-mu.vercel.app/}{mrunalkotkar.vercel.app}}%
+        \kern 5.0 pt%
+        \AND%
+        
+    \end{header}
 
-% ── SUMMARY ──────────────────────────────────────────────────────────────────
 
-\section{Summary}
-Software engineer with 3 years of experience building distributed backend systems, data pipelines, and ML serving infrastructure at production scale. Track record of reducing latency, automating deployments, and shipping reliable APIs across cloud-native environments.
+    \section{Professional Summary}
 
-% ── TECHNICAL SKILLS ─────────────────────────────────────────────────────────
+    Full Stack Engineer contributing to all phases of the software development lifecycle. Recognized for delivering high-performance, production-grade systems at UBS and Credit Suisse, with 3+ years of experience building scalable enterprise-grade systems. Built and deployed projects spanning generative AI, DDoS detection, and AWS security automation. 
 
-\section{Technical Skills}
-\begin{itemize}[leftmargin=0.15in, label={}]
-  \small{\item{
-    \textbf{Languages}{: Python, Go, Java, TypeScript, SQL, C++} \\
-    \textbf{Frameworks \& Libraries}{: FastAPI, React, Spring Boot, PyTorch, TensorFlow, Scikit-learn} \\
-    \textbf{Infrastructure \& Tools}{: AWS (EC2, S3, ECS, Lambda, RDS), GCP, Docker, Kubernetes, PostgreSQL, Redis, Apache Kafka, Apache Spark, Prometheus, Grafana} \\
-    \textbf{Practices}{: Microservices, REST APIs, gRPC, CI/CD, System Design, Agile, TDD}
-  }}
-\end{itemize}
 
-% ── EXPERIENCE ───────────────────────────────────────────────────────────────
+   
+    \section{Education}
 
-\section{Experience}
-\resumeSubHeadingListStart
+    \begin{twocolentry}{
+            (Expected) Dec 26
+        }
+            \textbf{San Jose State University} | M.S. in Computer Science\end{twocolentry}
 
-  \resumeSubheading
-    {Software Engineer}{Jan 2023 -- Present}
-    {Startup Inc.}{San Jose, CA}
-    \resumeItemListStart
-      \resumeItem{Built distributed microservices handling 50K RPM using Python, FastAPI, and Redis, reducing p99 API latency by 40\% through connection pooling and optimized query plans.}
-      \resumeItem{Migrated CI/CD pipeline from Jenkins to GitHub Actions, cutting average build time from 20 to 8 minutes and reducing deployment failures by 60\%.}
-      \resumeItem{Designed and shipped 4 customer-facing API features each reaching production within 2-week sprints, with unit and integration test coverage above 90\%.}
-    \resumeItemListEnd
+        \vspace{0.01 cm}
+       
+        \vspace{0.01 cm}
+        
+        \begin{twocolentry}{
+            May 22
+        }
+            \textbf{College of Engineering, Pune} | B.Tech. in Computer Engineering\end{twocolentry}
 
-  \resumeSubheading
-    {Software Engineering Intern}{Jun 2022 -- Aug 2022}
-    {BigTech Corp}{Mountain View, CA}
-    \resumeItemListStart
-      \resumeItem{Built a real-time data ingestion pipeline processing 1M events/day with Apache Kafka and Spark Structured Streaming, replacing a nightly batch job with sub-minute latency.}
-      \resumeItem{Optimized 12 slow PostgreSQL queries using index tuning and query rewriting, dropping the reporting service p99 latency from 800ms to 120ms.}
-    \resumeItemListEnd
+        \vspace{0.01 cm}
+       
 
-  \resumeSubheading
-    {Graduate Research Assistant}{Aug 2021 -- Dec 2022}
-    {SJSU AI Research Lab}{San Jose, CA}
-    \resumeItemListStart
-      \resumeItem{Implemented and benchmarked 5 graph neural network architectures for semi-supervised node classification, reaching 87.3\% accuracy on Cora, a 4.2-point gain over the baseline.}
-      \resumeItem{Published results at IEEE ICDM 2022 and open-sourced the benchmark codebase, which gathered 140 GitHub stars within 6 months.}
-    \resumeItemListEnd
+    \section{Technical Skills}
 
-\resumeSubHeadingListEnd
+        \begin{onecolentry}
+            \textbf{Programming Languages:} Java, Python, C++, TypeScript, JavaScript, SQL, Bash, HTML/CSS
+        \end{onecolentry}
+        
+        \vspace{0.05 cm}
 
-% ── PROJECTS ─────────────────────────────────────────────────────────────────
+        \begin{onecolentry}
+            \textbf{Web \& Backend:} REST APIs, Django, Node.js, Spring Boot, Flask, HTTP, TCP/IP, FIX Protocol
+        \end{onecolentry}
+        
+        \vspace{0.05 cm}
 
-\section{Projects}
-\resumeSubHeadingListStart
+        \begin{onecolentry}
+            \textbf{Frameworks:} BE: Spring Boot, Django, Node.js, Flask. FE: React.js
+        \end{onecolentry}
+        
+        \vspace{0.05 cm}
 
-  % PROJECT: FastKV (distributed systems)
-  \resumeProjectHeading
-    {\textbf{FastKV} $|$ \emph{Python, Raft, gRPC, Docker} $|$ \href{https://github.com/alexchen/fastkv}{\underline{github.com/alexchen/fastkv}}}{2023}
-    \resumeItemListStart
-      \resumeItem{Implemented the Raft consensus protocol from scratch for fault-tolerant leader election across a 5-node cluster, passing all 100 linearizability tests.}
-      \resumeItem{Sustained 150K ops/sec read throughput at P99 latency under 5ms on commodity hardware, validated with a 72-hour soak test.}
-      \resumeItem{Added automatic shard rebalancing so topology changes complete in under 30 seconds without service interruption.}
-    \resumeItemListEnd
+        \begin{onecolentry}
+            \textbf{Cloud \& Infrastructure:} AWS, Docker, Kubernetes, Terraform, Linux, CI/CD, GitLab, Jenkins
+        \end{onecolentry}
+        
+        \vspace{0.05 cm}
 
-  % PROJECT: MLServe (ML platform / infrastructure)
-  \resumeProjectHeading
-    {\textbf{MLServe} $|$ \emph{Python, PyTorch, Docker, Kubernetes, Prometheus} $|$ \href{https://github.com/alexchen/mlserve}{\underline{github.com/alexchen/mlserve}}}{2023}
-    \resumeItemListStart
-      \resumeItem{Built a model-serving platform that cut deployment time from 2 hours to 15 minutes via a declarative YAML config and automated container builds.}
-      \resumeItem{Implemented adaptive request batching for transformer and CNN models, reaching 500 req/s with GPU utilization above 85\%.}
-      \resumeItem{Wired Prometheus metrics and Grafana dashboards exposing latency histograms, error rates, and per-model GPU memory.}
-    \resumeItemListEnd
+        \begin{onecolentry}
+            \textbf{Databases \& Observability:} Elasticsearch, InfluxDB, Grafana, PostgreSQL
+        \end{onecolentry}
+        
+        \vspace{0.05 cm}
 
-  % PROJECT: ShopLens (full-stack / data)
-  \resumeProjectHeading
-    {\textbf{ShopLens} $|$ \emph{React, FastAPI, PostgreSQL, D3.js, AWS ECS} $|$ \href{https://github.com/alexchen/shoplens}{\underline{github.com/alexchen/shoplens}}}{2022}
-    \resumeItemListStart
-      \resumeItem{Visualized \$2M/month in transaction data across 50K products with sub-second query time using materialized views and partial indexes in PostgreSQL.}
-      \resumeItem{Built an A/B testing framework running 8 concurrent experiments, attributing a 12\% lift in checkout conversion over 6 weeks.}
-    \resumeItemListEnd
+        \begin{onecolentry}
+            \textbf{AI/ML:} PyTorch, TensorFlow, Keras, scikit-learn, LangChain, LangGraph, RAG, Generative AI, LLMs, Agentic AI
+        \end{onecolentry}
+        
+       
+        \vspace{0.05 cm}
+        
+    
 
-  % PROJECT: NetGuard (security / ML)
-  \resumeProjectHeading
-    {\textbf{NetGuard} $|$ \emph{Python, Scikit-learn, Scapy} $|$ \href{https://github.com/alexchen/netguard}{\underline{github.com/alexchen/netguard}}}{2022}
-    \resumeItemListStart
-      \resumeItem{Trained an isolation forest model on 500K labeled network flows, detecting 94\% of anomalies while reducing the false-positive rate from 23\% to 6\%.}
-      \resumeItem{Processes 10K packets/sec in real time using a multi-threaded capture pipeline with a lock-free ring buffer.}
-    \resumeItemListEnd
 
-  % PROJECT: CloudCost (DevOps / cost optimization)
-  \resumeProjectHeading
-    {\textbf{CloudCost} $|$ \emph{Go, AWS SDK} $|$ \href{https://github.com/alexchen/cloudcost}{\underline{github.com/alexchen/cloudcost}}}{2022}
-    \resumeItemListStart
-      \resumeItem{Identified \$15K/month in wasted AWS spend across 200+ resources by analyzing usage patterns and right-sizing EC2, RDS, and EBS.}
-      \resumeItem{CLI tool adopted by 3 companies, 200+ GitHub stars; supports snapshot cleanup and idle resource detection workflows.}
-    \resumeItemListEnd
+    \section{Work Experience}
+        
+        \begin{twocolentry}{
+           Dec 23 - July 25
+        }
+            \textcolor{blue}{UBS} | Senior Software Engineer\end{twocolentry}
 
-\resumeSubHeadingListEnd
+            
+        \vspace{0.01 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Designed and deployed multi-threaded risk analytics services using Java, Spring Boot, Flowable, and Elasticsearch, increasing request handling capacity by 30\% to support 1,000+ requests per minute
 
-% ── EDUCATION ────────────────────────────────────────────────────────────────
+                \item Architected distributed approval-path modules for risk incident workflows across multi-region APAC and EMEA clusters, improving routing reliability and scalability
 
-\section{Education}
-\resumeSubHeadingListStart
-  \resumeSubheading
-    {San Jose State University}{San Jose, CA}
-    {Master of Science in Computer Science, GPA: 3.9/4.0}{Aug 2021 -- May 2023}
-  \resumeSubheading
-    {University of California, Davis}{Davis, CA}
-    {Bachelor of Science in Computer Science}{Sep 2017 -- Jun 2021}
-\resumeSubHeadingListEnd
 
-% ── PUBLICATIONS ─────────────────────────────────────────────────────────────
-% Comment out this entire section (from \section to \resumeSubHeadingListEnd)
-% when publications are not relevant to the target role.
+                \item Optimized Elasticsearch queries and CI/CD workflows for Dockerized microservices, improving query response time by 25\% and accelerating release cycles
 
-\section{Publications}
-\resumeSubHeadingListStart
 
-  \resumeProjectHeading
-    {\textbf{Graph Attention Networks for Semi-Supervised Citation Classification}}{IEEE ICDM 2022}
-    \resumeItemListStart
-      \resumeItem{\href{https://doi.org/10.1109/icdm.2022.example}{\underline{doi.org/10.1109/icdm.2022.example}} \;$|$\; First author. Benchmarked 5 GNN architectures on 3 citation datasets; open-sourced code with 140 GitHub stars.}
-    \resumeItemListEnd
 
-  \resumeProjectHeading
-    {\textbf{Efficient Model Serving with Adaptive Batching}}{MLSys Workshop 2023}
-    \resumeItemListStart
-      \resumeItem{\href{https://arxiv.org/abs/example.2023.01234}{\underline{arxiv.org/abs/example.2023.01234}} \;$|$\; Co-author. Demonstrated 3x throughput improvement over static batch sizes on 4 production workloads.}
-    \resumeItemListEnd
+                
+            \end{highlights}
+        \end{onecolentry}
 
-\resumeSubHeadingListEnd
 
-% ── ACHIEVEMENTS ─────────────────────────────────────────────────────────────
-% Comment out this entire section when not relevant to the target role.
+        \vspace{0.1 cm}
 
-\section{Achievements}
-\resumeSubHeadingListStart
+        \begin{twocolentry}{
+            June 22 - Dec 23
+        }
+            \textcolor{blue}{Credit Suisse} | Technology Analyst\end{twocolentry}
 
-  \resumeProjectHeading
-    {\textbf{1st Place, CalHacks 10.0} $|$ 500+ competing teams}{2023}
-    \resumeItemListStart
-      \resumeItem{Built an AI-powered code review tool that flags security vulnerabilities using static analysis and GPT-4; 300+ GitHub stars.}
-    \resumeItemListEnd
 
-  \resumeProjectHeading
-    {\textbf{SJSU Computer Science Excellence Scholarship}}{2021 -- 2023}
-    \resumeItemListStart
-      \resumeItem{\$10,000 merit award for academic achievement and research output, given to the top 5\% of the CS graduate cohort.}
-    \resumeItemListEnd
+        \vspace{0.01 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Developed Grafana dashboards and InfluxDB-backed alerting workflows using Python and Django, reducing manual monitoring effort by 30\% and improving production issue visibility
 
-  \resumeProjectHeading
-    {\textbf{Open Source Contributions, Apache Kafka}}{2022}
-    \resumeItemListStart
-      \resumeItem{Merged 3 PRs fixing consumer-group rebalancing edge cases; changes shipped in Kafka 3.4.}
-    \resumeItemListEnd
+                \item Optimized Python and C++ backend services for low-latency market data processing, reducing average system latency by 15\% across critical data ingestion and transformation workflows
 
-\resumeSubHeadingListEnd
 
-%====================================================================================
+                \item Built data transformation pipelines to parse raw market feeds into OMM format, enabling structured input for downstream ML prediction models
+
+
+
+
+
+               
+            \end{highlights}
+        \end{onecolentry}
+
+
+    
+    \section{Projects}
+
+
+     \begin{twocolentry}{
+            
+        }
+            \href{https://github.com/MrunalKotkar/RediSprint}{RediSprint} | Python, Redis, Composio, Jira API, LLMs
+            \end{twocolentry}
+
+        \vspace{0.01 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+               \item AI-powered sprint planning assistant automating Jira ticket creation using LLMs, Composio, and Google Sheets integration
+
+               \item Won AI Tinkerers Hackathon 2025, building the full pipeline from natural language input to structured sprint tickets
+            \end{highlights}
+        \end{onecolentry}
+
+
+        \vspace{0.01 cm}
+
+        \begin{twocolentry}{
+            
+        }
+            \href{https://github.com/manuvikash/Thanos}{Thanos} | Python, Terraform, AWS, TypeScript, MCP
+            \end{twocolentry}
+
+        \vspace{0.01 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Automated AWS misconfiguration detection across S3, IAM, EC2, and security groups, cutting manual audit time by 70\%
+
+                \item Integrated MCP server configuration to standardize service communication and enable agent-driven remediation
+
+
+            \end{highlights}
+        \end{onecolentry}
+
+        \begin{twocolentry}{
+            
+        }
+            \href{https://github.com/MrunalKotkar/GenerativeEvolution}{Generative Evolution} | Python, PyTorch, Deep Learning
+            \end{twocolentry}
+
+        \vspace{0.01 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Benchmarked VAE, GAN, and Diffusion models across 1,000+ generated images for quality, stability, and reconstruction accuracy
+
+                \item Found diffusion achieved the best FID and reconstruction quality, with GAN fastest at inference
+
+
+            \end{highlights}
+        \end{onecolentry}
+
+
+        \vspace{0.01 cm}
+
+
+        \vspace{0.01 cm}
+
+        \begin{twocolentry}{
+            
+        }
+            \href{https://github.com/MrunalKotkar/FallDetection}{Fall Detection} | Python, TensorFlow, Keras, scikit-learn
+            \end{twocolentry}
+            
+        \vspace{0.01 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Built an ML pipeline using STFT spectrogram transformation that generalizes across MobiFall v2.0 and SisFall datasets
+
+                \item Achieved 99.35\% accuracy in fall and activity classification with class-weighted loss and GroupShuffleSplit
+
+
+            \end{highlights}
+        \end{onecolentry}
+
+
+        \vspace{0.01 cm}
+
+        \begin{twocolentry}{
+            
+        }
+            {MarketStream} | PySpark, Kafka, dbt, Airflow, Snowflake
+            \end{twocolentry}
+            
+        \vspace{0.01 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Built a streaming lakehouse ingesting live market ticks through Kafka and PySpark into a bronze, silver, gold medallion architecture
+
+                \item Modeled gold-layer analytics in dbt on Snowflake, orchestrated by Airflow, with Great Expectations quality gates blocking bad-data promotion
+
+
+            \end{highlights}
+        \end{onecolentry}
+
+
+        \vspace{0.01 cm}
+
+        \begin{twocolentry}{
+            
+        }
+            {NetSentry} | Python, Nornir, Containerlab, BGP, Isolation Forest, GitHub Actions
+            \end{twocolentry}
+            
+        \vspace{0.01 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Built a multi-vendor network automation tool pushing OSPF/BGP config idempotently across a Containerlab topology, with rollback on failure
+
+                \item Trained an anomaly detection model on telemetry that triggers automated remediation on route flaps and volumetric attacks, achieving 92\% detection on injected faults
+
+
+            \end{highlights}
+        \end{onecolentry}
+
+
+        \vspace{0.01 cm}
+
+        \begin{twocolentry}{
+            
+        }
+            {DriftGuard} | Python, MLflow, FastAPI, Docker, AWS, Terraform
+            \end{twocolentry}
+            
+        \vspace{0.01 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Built an end-to-end MLOps platform serving real-time fraud scores via a Dockerized FastAPI endpoint on AWS, provisioned with Terraform and GitHub Actions CI/CD
+
+                \item Engineered a drift-triggered retraining loop with Evidently and MLflow that redeploys new model versions on distribution shift, cutting manual maintenance by 75\%
+
+
+            \end{highlights}
+        \end{onecolentry}
+
+
+        \vspace{0.01 cm}
+
+        
+    \vspace{0.01 cm}
+
+    
+    
+
+
+    \section{Leadership \& Achievements}
+
+         \begin{onecolentry}
+        \textbf{2nd Place, AWS Cloudathon 26:} Solved real-world cloud challenges competing against 300+ peers in AWS organized hackathon
+        \end{onecolentry}
+
+        \vspace{0.01 cm}
+        
+        \begin{onecolentry}
+        \textbf{Recipient, SJSU CS Department Scholarship 26-27:} In recognition of academic excellence, leadership, and community involvement.
+        \end{onecolentry}
+        
+        \vspace{0.01 cm}
+
+        % \begin{onecolentry}
+        % \textbf{College Club Leadership:}  Organized coding competitions, hands-on workshops, and speaker sessions for juniors to enhance technical skills and engagement
+        % \end{onecolentry}
+        
+        % \vspace{0.01 cm}
+        
+    \section{Publications}
+
+        
+        \begin{samepage}
+            \begin{twocolentry}{
+                Jan 23
+            }
+                \href{https://ieeexplore.ieee.org/document/10011055}{\underline{Reflection based Distributed Denial of Service Attack Detection System}}
+            \end{twocolentry}
+        \end{samepage}
+
+
+        \begin{samepage}
+            \begin{twocolentry}{
+                June 24
+            }
+                \href{https://ieeexplore.ieee.org/document/10560138}{\underline{Land Registration System Using Blockchain}}
+            \end{twocolentry}
+
+        
+        \end{samepage}
+
+
+        
+    
 \end{document}
